@@ -185,18 +185,46 @@ color:#e7c894;
 }
 .story-closing{
 max-width:790px;
-margin:60px auto 0;
-padding:30px 32px;
+margin:64px auto 0;
+padding:clamp(28px,5vw,48px);
 text-align:center;
-border:1px solid rgba(201,160,91,.28);
-background:rgba(201,160,91,.045);
+border:1px solid rgba(201,160,91,.34);
+background:
+radial-gradient(ellipse at 50% 0%,rgba(201,160,91,.13),transparent 70%),
+rgba(201,160,91,.035);
+}
+.story-closing h3{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(2rem,4.5vw,3rem);
+font-weight:400;
+line-height:1.12;
+color:#f0dfc5;
+margin:14px 0;
 }
 .story-closing p{
+max-width:650px;
 font-family:'Cormorant Garamond',serif;
-font-size:clamp(1.45rem,3vw,1.9rem);
-line-height:1.45;
-color:#ead8bc;
-margin:12px 0 0;
+font-size:clamp(1.3rem,2.8vw,1.65rem);
+line-height:1.55;
+color:#d9c8b2;
+margin:0 auto 26px;
+}
+.closing-link{
+display:inline-flex;
+align-items:center;
+gap:12px;
+padding:13px 22px;
+border:1px solid #bd914f;
+color:#f0d5a5;
+font-size:.78rem;
+font-weight:600;
+letter-spacing:1.5px;
+text-transform:uppercase;
+transition:background .25s ease,color .25s ease;
+}
+.closing-link:hover{
+background:#bd914f;
+color:#17100a;
 }
 
 .article::before{
@@ -356,10 +384,12 @@ align-items:flex-start;
   <p>Today, Brad writes with the belief that even quiet obedience can transform a life. His desire remains simple: to help others encounter Jesus personally, hear His voice clearly, and find healing within places that once carried pain.</p>
 </section>
 
-<div class="story-closing">
-  <span class="section-label">A NOTE OF ENCOURAGEMENT</span>
-  <p>May every reader discover room to breathe, space to heal, and a renewed awareness of the presence of Jesus.</p>
-</div>
+<section class="story-closing" aria-labelledby="story-closing-title">
+  <span class="section-label">WHEN THE WORDS END, THE JOURNEY CONTINUES</span>
+  <h3 id="story-closing-title">There Is Still Room to Draw Near.</h3>
+  <p>Thank you for taking time to learn the heart behind <em>Whispers in the Pew</em>. May these pages remind you that your questions can be brought to Jesus, your heart can find room to heal, and your walk with Him can continue one quiet step at a time.</p>
+  <a class="closing-link" href="prayer-room.html">Step Into the Prayer Room <span aria-hidden="true">→</span></a>
+</section>
 
 <nav class="navigation" aria-label="Related pages">
   <a href="dedication.html">← Dedication</a>
