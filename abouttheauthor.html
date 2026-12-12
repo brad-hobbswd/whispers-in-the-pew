@@ -40,22 +40,24 @@ text-decoration:none;
 color:inherit;
 }
 
-.hero{
-padding:170px 24px 130px;
-text-align:center;
+.hero.author-hero{
+padding:0;
 position:relative;
-background:
-linear-gradient(rgba(15,13,11,0.84), rgba(15,13,11,0.95)),
-url('assets/images/appalachian-hero.jpg') center/cover no-repeat;
+background:#0f0d0b;
+line-height:0;
+overflow:hidden;
+}
+.author-hero-image{
+display:block;
+width:100%;
+height:auto;
+max-height:650px;
+object-fit:cover;
+object-position:center;
+margin:0 auto;
 }
 
-.hero::after{
-content:'';
-position:absolute;
-inset:0;
-background:radial-gradient(circle at center, rgba(255,255,255,0.04), transparent 70%);
-pointer-events:none;
-}
+
 
 .hero-content{
 position:relative;
@@ -182,8 +184,14 @@ color:#ffffff;
 
 @media(max-width:768px){
 
-.hero{
-padding:140px 20px 100px;
+.hero.author-hero{
+padding:0;
+}
+.author-hero-image{
+width:100%;
+height:auto;
+max-height:none;
+object-fit:contain;
 }
 
 .content{
@@ -210,24 +218,13 @@ align-items:flex-start;
 </head>
 <body>
 
-<section class="hero">
-
-<div class="hero-content">
-
-<div class="eyebrow">
-Whispers in the Pew
-</div>
-
-<h1>
-About the Author
-</h1>
-
-<p class="subtitle">
-The story behind the writing, the healing, and the journey of faith.
-</p>
-
-</div>
-
+<section class="hero author-hero" aria-label="About Bradley Hobbs">
+  <img
+    class="author-hero-image"
+    src="assets/images/author-page-hero-q72.webp"
+    alt="Bradley Hobbs in a warmly lit church sanctuary with wooden pews, an open Bible, and stained glass."
+    fetchpriority="high"
+  >
 </section>
 
 <section class="content">
