@@ -41,21 +41,40 @@ color:inherit;
 }
 
 .hero{
-padding:160px 24px 120px;
+min-height:440px;
+padding:clamp(110px,15vw,170px) 24px clamp(90px,12vw,130px);
+display:flex;
+align-items:center;
+justify-content:center;
 text-align:center;
 position:relative;
 background:
-linear-gradient(rgba(15,13,11,0.82), rgba(15,13,11,0.94)),
+linear-gradient(90deg,rgba(12,9,7,.88),rgba(12,9,7,.55),rgba(12,9,7,.84)),
 url('assets/images/prayer-hero.jpg') center/cover no-repeat;
+border-bottom:1px solid rgba(201,160,91,.28);
 }
 
 .hero::after{
 content:'';
 position:absolute;
-inset:0;
-background:radial-gradient(circle at center, rgba(255,255,255,0.04), transparent 70%);
+inset:18px;
+border:1px solid rgba(201,160,91,.16);
 pointer-events:none;
 }
+.hero-link{
+display:inline-flex;
+gap:12px;
+align-items:center;
+margin-top:32px;
+padding:13px 22px;
+border:1px solid rgba(201,160,91,.65);
+color:#e8d2ae;
+font-size:.75rem;
+letter-spacing:2px;
+text-transform:uppercase;
+transition:background .25s ease,color .25s ease;
+}
+.hero-link:hover{background:#bd914f;color:#17100a;}
 
 .hero-content{
 position:relative;
@@ -90,24 +109,42 @@ letter-spacing:1px;
 }
 
 .content{
-padding:110px 24px;
-background:#16120f;
+padding:clamp(58px,8vw,100px) 24px;
+background:radial-gradient(ellipse at 50% 0%,rgba(164,112,52,.08),transparent 56%),#16120f;
 }
+.content-inner{max-width:940px;margin:auto}
+.welcome{
+max-width:720px;
+margin:0 auto 54px;
+text-align:center;
+}
+.section-label{
+color:#c99b55;
+font-size:.7rem;
+font-weight:600;
+letter-spacing:3px;
+}
+.welcome h2{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(2.4rem,5vw,3.5rem);
+font-weight:400;
+line-height:1.1;
+color:#f0dfc5;
+margin:12px 0 16px;
+}
+.welcome p{color:#cfc3b4;font-size:.98rem;line-height:1.9}
 
-.content-inner{
-max-width:900px;
-margin:auto;
-}
 
 .prayer-card{
-background:
-linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
-border:1px solid rgba(255,255,255,0.08);
-border-radius:34px;
-padding:60px;
+background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+border:1px solid rgba(201,160,91,.3);
+border-radius:4px;
+padding:clamp(28px,5vw,58px);
 position:relative;
 overflow:hidden;
 text-align:center;
+box-shadow:0 22px 60px rgba(0,0,0,.2);
+scroll-margin-top:28px;
 }
 
 .prayer-card::before{
@@ -142,9 +179,9 @@ textarea{
 width:100%;
 min-height:180px;
 padding:22px;
-border-radius:24px;
-border:1px solid rgba(255,255,255,0.08);
-background:rgba(255,255,255,0.03);
+border-radius:3px;
+border:1px solid rgba(201,160,91,0.25);
+background:rgba(0,0,0,0.18);
 color:#f5f1ea;
 font-family:'Inter',sans-serif;
 font-size:1rem;
@@ -158,14 +195,14 @@ textarea::placeholder{
 color:#9f9284;
 }
 
-.btn{
+ .btn{
 display:inline-flex;
 align-items:center;
 justify-content:center;
 padding:16px 28px;
 border-radius:999px;
-background:#e8dccd;
-color:#16120f;
+background:#c59a5b;
+color:#17110b;
 font-size:0.82rem;
 letter-spacing:2px;
 text-transform:uppercase;
@@ -178,15 +215,15 @@ margin-top:20px;
 
 .btn:hover{
 transform:translateY(-2px);
-background:#ffffff;
+background:#ead7b8;
 }
 
 .scripture-box{
 margin:35px 0;
 padding:34px;
-border-radius:28px;
-background:rgba(255,255,255,0.03);
-border:1px solid rgba(255,255,255,0.08);
+border-radius:3px;
+background:rgba(201,160,91,0.055);
+border:1px solid rgba(201,160,91,0.22);
 }
 
 .scripture-box h3{
@@ -212,9 +249,9 @@ color:#e5d7c7;
 .saved-prayer{
 margin-top:30px;
 padding:24px;
-border-radius:24px;
-background:rgba(255,255,255,0.03);
-border:1px solid rgba(255,255,255,0.06);
+border-radius:3px;
+background:rgba(201,160,91,0.045);
+border:1px solid rgba(201,160,91,0.18);
 text-align:left;
 }
 
@@ -226,16 +263,13 @@ white-space:pre-wrap;
 @media(max-width:768px){
 
 .hero{
-padding:140px 20px 100px;
+min-height:360px;
+padding:110px 20px 90px;
 }
-
-.content{
-padding:90px 20px;
-}
-
-.prayer-card{
-padding:40px 28px;
-}
+.hero::after{inset:10px}
+.content{padding:54px 16px}
+.welcome{margin-bottom:38px}
+.prayer-card{padding:32px 22px}
 
 .prayer-card h2{
 font-size:2.3rem;
@@ -253,28 +287,22 @@ min-height:160px;
 <body>
 
 <section class="hero">
-
-<div class="hero-content">
-
-<div class="eyebrow">
-Whispers in the Pew
-</div>
-
-<h1>
-Prayer Room
-</h1>
-
-<p class="subtitle">
-A quiet place to sit, breathe, reflect, and pray in the name of Jesus.
-</p>
-
-</div>
-
+  <div class="hero-content">
+    <div class="eyebrow">WHISPERS IN THE PEW · A PLACE OF STILLNESS</div>
+    <h1>Enter the Prayer Room</h1>
+    <p class="subtitle">Settle your heart. Bring your thoughts to Jesus. Spend a quiet moment in His presence.</p>
+    <a class="hero-link" href="#prayer-experience">Begin a Quiet Moment <span aria-hidden="true">↓</span></a>
+  </div>
 </section>
 
 <section class="content">
 
 <div class="content-inner">
+  <header class="welcome">
+    <span class="section-label">A MOMENT SET APART</span>
+    <h2>Come Just As You Are</h2>
+    <p>Prayer does not require perfect words. Bring your gratitude, your questions, your hopes, and the things resting heavily on your heart. Take your time. This quiet space is here to help you pause and turn your attention toward Jesus.</p>
+  </header>
 
 <div class="prayer-card" id="prayer-experience">
 
@@ -403,7 +431,9 @@ const prayerElement = document.createElement('div');
 
 prayerElement.classList.add('saved-prayer');
 
-prayerElement.innerHTML = `<p>${prayerText}</p>`;
+const confirmation = document.createElement('p');
+confirmation.textContent = 'Your words have been placed in this quiet moment with Jesus. Take a breath and continue when you are ready.';
+prayerElement.appendChild(confirmation);
 
 prayerContainer.prepend(prayerElement);
 
