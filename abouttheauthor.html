@@ -41,11 +41,15 @@ color:inherit;
 }
 
 .hero.author-hero{
+width:min(980px, calc(100% - 48px));
+margin:38px auto 0;
 padding:0;
 position:relative;
 background:#0f0d0b;
 line-height:0;
 overflow:hidden;
+border:1px solid rgba(201,160,91,.28);
+border-radius:4px;
 }
 .author-hero-image{
 display:block;
@@ -279,7 +283,8 @@ color:#ffffff;
 @media(max-width:768px){
 
 .hero.author-hero{
-padding:0;
+width:calc(100% - 28px);
+margin:18px auto 0;
 }
 .author-hero-image{
 width:100%;
