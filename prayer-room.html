@@ -135,7 +135,8 @@ margin:12px 0 16px;
 .welcome p{color:#cfc3b4;font-size:.98rem;line-height:1.9}
 
 
-.sound-room{
+
+.music-room{
 max-width:820px;
 margin:0 auto 58px;
 padding:clamp(28px,4vw,42px);
@@ -144,7 +145,7 @@ border:1px solid rgba(201,160,91,.25);
 border-radius:4px;
 background:linear-gradient(145deg,rgba(201,160,91,.075),rgba(255,255,255,.012));
 }
-.sound-room h2{
+.music-room h2{
 font-family:'Cormorant Garamond',serif;
 font-size:clamp(2rem,4vw,2.8rem);
 font-weight:400;
@@ -152,75 +153,41 @@ line-height:1.1;
 color:#f0dfc5;
 margin:10px 0 12px;
 }
-.sound-intro{
+.music-intro{
 max-width:620px;
-margin:0 auto 26px;
+margin:0 auto 24px;
 color:#cfc3b4;
 font-size:.94rem;
 }
-.sound-options{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:14px;
+.music-player{
+width:100%;
+height:175px;
+border:0;
+border-radius:8px;
+background:#211a14;
 }
-.sound-option{
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:5px;
-min-height:142px;
-padding:20px 14px;
-border:1px solid rgba(201,160,91,.24);
-border-radius:3px;
-background:rgba(0,0,0,.16);
-color:#eee2d2;
-font:inherit;
-cursor:pointer;
-transition:border-color .2s ease,background .2s ease,transform .2s ease;
+.music-credit{
+margin-top:14px;
+color:#bcae9d;
+font-size:.78rem;
 }
-.sound-option:hover{border-color:rgba(201,160,91,.7);transform:translateY(-2px);}
-.sound-option[aria-pressed="true"]{
-border-color:#c59a5b;
-background:rgba(201,160,91,.13);
-box-shadow:inset 0 0 0 1px rgba(201,160,91,.18);
-}
-.sound-icon{font-size:1.65rem;color:#d9b77f;line-height:1.2;}
-.sound-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:#f1e2cd;}
-.sound-description{font-size:.78rem;color:#bcae9d;}
-.sound-controls{
-display:flex;
-align-items:center;
-justify-content:center;
-flex-wrap:wrap;
-gap:20px;
+.rain-note{
 margin-top:22px;
+padding:18px;
+border:1px solid rgba(201,160,91,.18);
+background:rgba(0,0,0,.14);
+color:#cfc3b4;
+font-size:.88rem;
+line-height:1.7;
 }
-.sound-play{
-min-width:145px;
-padding:12px 20px;
-border:1px solid #bd914f;
-border-radius:999px;
-background:#c59a5b;
-color:#17110b;
-font-size:.76rem;
-font-weight:700;
-letter-spacing:1.5px;
-text-transform:uppercase;
-cursor:pointer;
+.rain-note a{
+color:#e4c28d;
+text-decoration:underline;
+text-underline-offset:3px;
 }
-.sound-play:disabled{opacity:.45;cursor:not-allowed;}
-.volume-control{
-display:flex;
-align-items:center;
-gap:10px;
-color:#cbb79d;
-font-size:.68rem;
-letter-spacing:1.5px;
-}
-.volume-control input{width:120px;accent-color:#c59a5b;cursor:pointer;}
-.sound-status{flex-basis:100%;margin:0;color:#bcae9d;font-size:.78rem;}
-.sound-room + .prayer-card{margin-top:0;}
+.music-room + .prayer-card{margin-top:0;}
+
+.prayer-card{margin-top:0;}
 
 .prayer-card{
 background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
@@ -356,10 +323,8 @@ padding:110px 20px 90px;
 .hero::after{inset:10px}
 .content{padding:54px 16px}
 .welcome{margin-bottom:38px}
-.sound-room{margin-bottom:40px;padding:26px 18px}
-.sound-options{grid-template-columns:1fr;gap:10px}
-.sound-option{min-height:112px}
-.sound-controls{gap:14px}
+.music-room{margin-bottom:40px;padding:26px 18px}
+.music-player{height:175px}
 .prayer-card{padding:32px 22px}
 
 .prayer-card h2{
@@ -395,31 +360,20 @@ min-height:160px;
     <p>Prayer does not require perfect words. Bring your gratitude, your questions, your hopes, and the things resting heavily on your heart. Take your time. This quiet space is here to help you pause and turn your attention toward Jesus.</p>
   </header>
 
-  <section class="sound-room" aria-labelledby="sound-room-title">
-    <span class="section-label">SET THE ATMOSPHERE</span>
-    <h2 id="sound-room-title">A Little Stillness for the Soul</h2>
-    <p class="sound-intro">Choose soft rainfall or gentle instrumental worship as you spend time with Jesus. Sound begins only when you press play.</p>
-
-    <div class="sound-options" role="group" aria-label="Choose a listening atmosphere">
-      <button class="sound-option" type="button" data-sound="rain" aria-pressed="false">
-        <span class="sound-icon" aria-hidden="true">☔</span>
-        <span class="sound-name">Gentle Rain</span>
-        <span class="sound-description">A soft, steady rainfall</span>
-      </button>
-      <button class="sound-option" type="button" data-sound="worship" aria-pressed="false">
-        <span class="sound-icon" aria-hidden="true">♫</span>
-        <span class="sound-name">Instrumental Worship</span>
-        <span class="sound-description">A peaceful ambient melody</span>
-      </button>
-    </div>
-
-    <div class="sound-controls">
-      <button class="sound-play" id="soundPlay" type="button" disabled>Play Sound</button>
-      <label class="volume-control" for="soundVolume">
-        <span>VOLUME</span>
-        <input id="soundVolume" type="range" min="0" max="100" value="35">
-      </label>
-      <p class="sound-status" id="soundStatus" aria-live="polite">Choose a sound to begin.</p>
+  <section class="music-room" aria-labelledby="music-room-title">
+    <span class="section-label">A MOMENT OF WORSHIP</span>
+    <h2 id="music-room-title">Let It Rain</h2>
+    <p class="music-intro">Spend a quiet moment with Jesus as Eddie James leads this worship song.</p>
+    <iframe class="music-player"
+      src="https://embed.music.apple.com/us/song/let-it-rain/374892431"
+      title="Let It Rain by Eddie James on Apple Music"
+      allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+      loading="lazy"></iframe>
+    <p class="music-credit">Eddie James · <em>Yearn</em> · Apple Music</p>
+    <div class="rain-note">
+      <strong>Soft natural rainfall</strong><br>
+      The rainfall layer will play alongside the song once its audio file is added to the site.
+      <a href="https://pixabay.com/sound-effects/soft-rain-atmosphere-454683/" target="_blank" rel="noopener noreferrer">View the selected soft rain recording</a>.
     </div>
   </section>
 
@@ -516,178 +470,6 @@ You can return here anytime.
 <div id="footer"></div>
 
 <script>
-
-let soundContext = null;
-let activeSound = null;
-let soundNodes = [];
-let soundMaster = null;
-let soundPlaying = false;
-let rainBuffer = null;
-let worshipTimer = null;
-let chordIndex = 0;
-
-const worshipChords = [
-  [130.81,164.81,196.00,246.94],
-  [110.00,130.81,164.81,196.00],
-  [87.31,110.00,130.81,174.61],
-  [98.00,130.81,146.83,196.00]
-];
-
-function getSoundContext(){
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if(!AudioContextClass) throw new Error('Your browser does not support audio playback.');
-  if(!soundContext) soundContext = new AudioContextClass();
-  return soundContext;
-}
-
-function clearSoundNodes(){
-  if(worshipTimer){ clearInterval(worshipTimer); worshipTimer = null; }
-  soundNodes.forEach(node => {
-    try{ if(node.stop) node.stop(); }catch(error){}
-    try{ if(node.disconnect) node.disconnect(); }catch(error){}
-  });
-  soundNodes = [];
-  if(soundMaster){
-    try{ soundMaster.disconnect(); }catch(error){}
-    soundMaster = null;
-  }
-}
-
-function makeRainBuffer(ctx){
-  if(rainBuffer) return rainBuffer;
-  const length = ctx.sampleRate * 4;
-  rainBuffer = ctx.createBuffer(1,length,ctx.sampleRate);
-  const data = rainBuffer.getChannelData(0);
-  let last = 0;
-  for(let i=0;i<length;i++){
-    const white = Math.random()*2-1;
-    last = (last + (0.035 * white)) / 1.035;
-    data[i] = last * 3.5;
-  }
-  return rainBuffer;
-}
-
-function startRain(ctx){
-  const source = ctx.createBufferSource();
-  source.buffer = makeRainBuffer(ctx);
-  source.loop = true;
-
-  const low = ctx.createBiquadFilter();
-  low.type = 'lowpass';
-  low.frequency.value = 1500;
-
-  const high = ctx.createBiquadFilter();
-  high.type = 'highpass';
-  high.frequency.value = 140;
-
-  const tone = ctx.createBiquadFilter();
-  tone.type = 'peaking';
-  tone.frequency.value = 650;
-  tone.Q.value = .7;
-  tone.gain.value = 2;
-
-  const rainGain = ctx.createGain();
-  rainGain.gain.value = .62;
-
-  source.connect(high);
-  high.connect(low);
-  low.connect(tone);
-  tone.connect(rainGain);
-  rainGain.connect(soundMaster);
-  source.start();
-  soundNodes.push(source,high,low,tone,rainGain);
-}
-
-function playWorshipChord(ctx){
-  const frequencies = worshipChords[chordIndex % worshipChords.length];
-  chordIndex++;
-  frequencies.forEach((frequency,index) => {
-    const oscillator = ctx.createOscillator();
-    const voiceGain = ctx.createGain();
-    oscillator.type = index === 3 ? 'triangle' : 'sine';
-    oscillator.frequency.value = frequency;
-    voiceGain.gain.setValueAtTime(0,ctx.currentTime);
-    voiceGain.gain.linearRampToValueAtTime(index === 3 ? .045 : .065,ctx.currentTime + 3.5);
-    oscillator.connect(voiceGain);
-    voiceGain.connect(soundMaster);
-    oscillator.start();
-    soundNodes.push(oscillator,voiceGain);
-  });
-}
-
-function startWorship(ctx){
-  chordIndex = 0;
-  playWorshipChord(ctx);
-  worshipTimer = setInterval(() => {
-    const now = ctx.currentTime;
-    soundNodes.filter(node => node instanceof OscillatorNode).forEach(node => {
-      try{ node.stop(now + 3.2); }catch(error){}
-    });
-    setTimeout(() => {
-      if(soundPlaying && activeSound === 'worship') playWorshipChord(ctx);
-    },1800);
-  },8000);
-}
-
-async function chooseSound(kind){
-  activeSound = kind;
-  document.querySelectorAll('.sound-option').forEach(button => {
-    button.setAttribute('aria-pressed',String(button.dataset.sound === kind));
-  });
-  document.getElementById('soundPlay').disabled = false;
-  document.getElementById('soundStatus').textContent =
-    kind === 'rain' ? 'Gentle Rain selected. Press play when you are ready.' :
-    'Instrumental Worship selected. Press play when you are ready.';
-  if(soundPlaying) await toggleSound();
-}
-
-async function toggleSound(){
-  const button = document.getElementById('soundPlay');
-  const status = document.getElementById('soundStatus');
-
-  if(soundPlaying){
-    clearSoundNodes();
-    soundPlaying = false;
-    button.textContent = 'Play Sound';
-    status.textContent = 'Sound paused.';
-    return;
-  }
-
-  if(!activeSound) return;
-
-  try{
-    const ctx = getSoundContext();
-    if(ctx.state === 'suspended') await ctx.resume();
-    clearSoundNodes();
-
-    soundMaster = ctx.createGain();
-    soundMaster.gain.value = Number(document.getElementById('soundVolume').value) / 100;
-    soundMaster.connect(ctx.destination);
-
-    soundPlaying = true;
-    if(activeSound === 'rain') startRain(ctx);
-    else startWorship(ctx);
-
-    button.textContent = 'Pause Sound';
-    status.textContent = activeSound === 'rain'
-      ? 'Gentle rainfall is playing. Breathe slowly and rest.'
-      : 'A peaceful instrumental atmosphere is playing. Take your time.';
-  }catch(error){
-    soundPlaying = false;
-    button.textContent = 'Play Sound';
-    status.textContent = error.message || 'Audio could not be started in this browser.';
-  }
-}
-
-document.querySelectorAll('.sound-option').forEach(button => {
-  button.addEventListener('click',() => chooseSound(button.dataset.sound));
-});
-document.getElementById('soundPlay').addEventListener('click',toggleSound);
-document.getElementById('soundVolume').addEventListener('input',event => {
-  if(soundMaster) soundMaster.gain.setTargetAtTime(Number(event.target.value)/100,soundContext.currentTime,.08);
-});
-
-window.addEventListener('pagehide',clearSoundNodes);
 
 function startPrayerFlow(){
 
